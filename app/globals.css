@@ -49,12 +49,9 @@
   button,
   input,
   select,
-  textarea {
+  textarea,
+  ::placeholder {
     font-family: inherit;
-  }
-
-  html[lang="fa"] body {
-    font-family: "Peyda", var(--font-vazirmatn), var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   code,
@@ -63,12 +60,18 @@
     font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-variant-numeric: tabular-nums;
   }
+}
 
-  html[lang="fa"] code,
-  html[lang="fa"] pre,
-  html[lang="fa"] .font-mono {
-    font-family: "Peyda", var(--font-vazirmatn), var(--font-mono), ui-monospace, monospace;
-  }
+html[lang="fa"] body,
+html[lang="fa"] button,
+html[lang="fa"] input,
+html[lang="fa"] select,
+html[lang="fa"] textarea,
+html[lang="fa"] ::placeholder,
+html[lang="fa"] code,
+html[lang="fa"] pre,
+html[lang="fa"] .font-mono {
+  font-family: "Peyda", var(--font-vazirmatn), var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* Smooth disclosure animation for conversion steps */

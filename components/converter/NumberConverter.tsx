@@ -97,7 +97,7 @@ export function NumberConverter() {
               <textarea
                 ref={inputRef}
                 id={inputId}
-                dir="ltr"
+                dir={locale === "fa" && isEmpty ? "rtl" : "ltr"}
                 rows={3}
                 value={formatDisplayDigits(input, locale)}
                 onChange={(e) => setInput(e.target.value)}
@@ -107,7 +107,7 @@ export function NumberConverter() {
                 autoCorrect="off"
                 aria-invalid={showError}
                 aria-describedby={showError ? errorId : undefined}
-                className={`min-h-[5.5rem] w-full flex-1 resize-none rounded-md border bg-[var(--bg-surface)] px-3 py-2.5 pr-9 text-left font-mono text-base leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 ${
+                className={`min-h-[5.5rem] w-full flex-1 resize-none rounded-md border bg-[var(--bg-surface)] px-3 py-2.5 pe-9 text-start font-mono text-base leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 ${
                   showError
                     ? "border-[var(--danger)] focus-visible:outline-[var(--danger)]"
                     : "border-[var(--border-default)] hover:border-[var(--border-hover)] focus-visible:border-[var(--accent)] focus-visible:outline-[var(--accent)]"
