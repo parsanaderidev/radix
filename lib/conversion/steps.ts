@@ -39,7 +39,9 @@ function buildPositionalToDecimalRows(
   integerPart: string,
   fractionPart: string,
   fromBase: number,
+  locale: Locale = "en",
 ): { rows: StepRow[]; totalExpression: string; truncated: boolean } {
+  const fa = locale === "fa";
   const rows: StepRow[] = [];
   const terms: string[] = [];
 
@@ -53,7 +55,7 @@ function buildPositionalToDecimalRows(
 
     if (rows.length < MAX_DISPLAY_STEPS) {
       rows.push({
-        label: `Digit ${ch}`,
+        label: fa ? `رقم ${ch}` : `Digit ${ch}`,
         expression: `${digit} × ${formatPower(fromBase, power)} (${digit} × ${placeValue.toString()})`,
         result: contribution.toString(),
       });
@@ -71,7 +73,7 @@ function buildPositionalToDecimalRows(
 
     if (rows.length < MAX_DISPLAY_STEPS) {
       rows.push({
-        label: `Digit ${ch}`,
+        label: fa ? `رقم ${ch}` : `Digit ${ch}`,
         expression: `${digit} × ${formatPower(fromBase, power)} (${digit} / ${denom.toString()})`,
         result: digit === 0 ? "0" : `${digit}/${denom.toString()}`,
       });
@@ -94,14 +96,16 @@ function buildPositionalToDecimalRows(
 function buildDivisionRows(
   intValue: bigint,
   toBase: number,
+  locale: Locale = "en",
 ): { rows: StepRow[]; remaindersReversed: string; truncated: boolean } {
+  const fa = locale === "fa";
   if (intValue === 0n) {
     return {
       rows: [
         {
-          label: "Step 1",
+          label: fa ? "مرحله ۱" : "Step 1",
           expression: `0 ÷ ${toBase} = 0`,
-          result: "remainder 0",
+          result: fa ? "باقیمانده ۰" : "remainder 0",
         },
       ],
       remaindersReversed: "0",
@@ -124,9 +128,9 @@ function buildDivisionRows(
     if (rows.length < MAX_DISPLAY_STEPS) {
       const remLabel = rem >= 10 ? `${rem} (${digit})` : `${rem}`;
       rows.push({
-        label: `Step ${step}`,
+        label: fa ? `مرحله ${step}` : `Step ${step}`,
         expression: `${current.toString()} ÷ ${toBase} = ${next.toString()}`,
-        result: `remainder ${remLabel}`,
+        result: fa ? `باقیمانده ${remLabel}` : `remainder ${remLabel}`,
       });
     }
 
@@ -146,7 +150,9 @@ function buildFractionMultiplicationRows(
   fromBase: number,
   toBase: number,
   maxFractionDigits: number,
+  locale: Locale = "en",
 ): { rows: StepRow[]; truncated: boolean } {
+  const fa = locale === "fa";
   let num = 0n;
   const fromBig = BigInt(fromBase);
   for (let i = 0; i < fractionPart.length; i++) {
@@ -169,9 +175,11 @@ function buildFractionMultiplicationRows(
       const digitLabel =
         digitVal >= 10 ? `${digitVal} (${digitChar})` : `${digitVal}`;
       rows.push({
-        label: `Step ${step}`,
+        label: fa ? `مرحله ${step}` : `Step ${step}`,
         expression: `(${prevNum.toString()}/${den.toString()}) × ${toBase}`,
-        result: `digit ${digitLabel}, remainder ${nextNum.toString()}/${den.toString()}`,
+        result: fa
+          ? `رقم ${digitLabel}، باقیمانده ${nextNum.toString()}/${den.toString()}`
+          : `digit ${digitLabel}, remainder ${nextNum.toString()}/${den.toString()}`,
       });
     }
 
@@ -189,9 +197,15 @@ function buildBinaryToPowerOfTwoGrouping(
   integerPart: string,
   fractionPart: string,
   targetBase: 8 | 16,
+  locale: Locale = "en",
 ): StepSection[] {
+  const fa = locale === "fa";
   const groupSize = targetBase === 8 ? 3 : 4;
-  const targetName = getBaseName(targetBase);
+  const targetName = getLocalizedBaseName(
+    targetBase,
+    getBaseName(targetBase),
+    locale,
+  );
   const sections: StepSection[] = [];
 
   const intPad = (groupSize - (integerPart.length % groupSize)) % groupSize;
@@ -204,9 +218,9 @@ function buildBinaryToPowerOfTwoGrouping(
     const digit = DIGITS[value];
     if (intRows.length < MAX_DISPLAY_STEPS) {
       intRows.push({
-        label: `Group ${i / groupSize + 1}`,
+        label: fa ? `دسته ${i / groupSize + 1}` : `Group ${i / groupSize + 1}`,
         expression: group,
-        result: `${digit} (value ${value})`,
+        result: fa ? `${digit} (مقدار ${value})` : `${digit} (value ${value})`,
       });
     }
   }
@@ -219,7 +233,9 @@ function buildBinaryToPowerOfTwoGrouping(
     rows: intRows,
     note:
       paddedInt.length / groupSize > MAX_DISPLAY_STEPS
-        ? `Showing first ${MAX_DISPLAY_STEPS} groups.`
+        ? fa
+          ? `نمایش ${MAX_DISPLAY_STEPS} دسته اول.`
+          : `Showing first ${MAX_DISPLAY_STEPS} groups.`
         : undefined,
   });
 
@@ -235,9 +251,13 @@ function buildBinaryToPowerOfTwoGrouping(
       const digit = DIGITS[value];
       if (fracRows.length < MAX_DISPLAY_STEPS) {
         fracRows.push({
-          label: `Frac ${i / groupSize + 1}`,
+          label: fa
+            ? `اعشار ${i / groupSize + 1}`
+            : `Frac ${i / groupSize + 1}`,
           expression: group,
-          result: `${digit} (value ${value})`,
+          result: fa
+            ? `${digit} (مقدار ${value})`
+            : `${digit} (value ${value})`,
         });
       }
     }
@@ -258,9 +278,15 @@ function buildPowerOfTwoToBinaryExpansion(
   integerPart: string,
   fractionPart: string,
   sourceBase: 8 | 16,
+  locale: Locale = "en",
 ): StepSection[] {
+  const fa = locale === "fa";
   const groupSize = sourceBase === 8 ? 3 : 4;
-  const sourceName = getBaseName(sourceBase);
+  const sourceName = getLocalizedBaseName(
+    sourceBase,
+    getBaseName(sourceBase),
+    locale,
+  );
   const rows: StepRow[] = [];
 
   for (let i = 0; i < integerPart.length; i++) {
@@ -269,8 +295,8 @@ function buildPowerOfTwoToBinaryExpansion(
     const bits = val.toString(2).padStart(groupSize, "0");
     if (rows.length < MAX_DISPLAY_STEPS) {
       rows.push({
-        label: `Int ${ch}`,
-        expression: `${ch} (decimal ${val})`,
+        label: fa ? `صحیح ${ch}` : `Int ${ch}`,
+        expression: fa ? `${ch} (ده‌دهی ${val})` : `${ch} (decimal ${val})`,
         result: bits,
       });
     }
@@ -282,8 +308,8 @@ function buildPowerOfTwoToBinaryExpansion(
     const bits = val.toString(2).padStart(groupSize, "0");
     if (rows.length < MAX_DISPLAY_STEPS) {
       rows.push({
-        label: `Frac ${ch}`,
-        expression: `${ch} (decimal ${val})`,
+        label: fa ? `اعشار ${ch}` : `Frac ${ch}`,
+        expression: fa ? `${ch} (ده‌دهی ${val})` : `${ch} (decimal ${val})`,
         result: bits,
       });
     }
@@ -298,7 +324,9 @@ function buildPowerOfTwoToBinaryExpansion(
       rows,
       note:
         integerPart.length + fractionPart.length > MAX_DISPLAY_STEPS
-          ? `Showing first ${MAX_DISPLAY_STEPS} digits.`
+          ? fa
+            ? `نمایش ${MAX_DISPLAY_STEPS} رقم اول.`
+            : `Showing first ${MAX_DISPLAY_STEPS} digits.`
           : undefined,
     },
   ];
@@ -380,6 +408,7 @@ export function buildConversionExplanation(
       integerPart,
       fractionPart,
       toBase,
+      locale,
     );
     const localizedSections = fa
       ? groupSections.map((sec) => ({
@@ -426,6 +455,7 @@ export function buildConversionExplanation(
       integerPart,
       fractionPart,
       fromBase,
+      locale,
     );
     const localizedSections = fa
       ? expSections.map((sec) => ({
@@ -466,6 +496,7 @@ export function buildConversionExplanation(
       integerPart,
       fractionPart,
       fromBase,
+      locale,
     );
     sections.push({
       id: "positional-to-decimal",
@@ -514,7 +545,7 @@ export function buildConversionExplanation(
 
   // From Decimal (Base 10) -> Base B
   if (fromBase === 10) {
-    const div = buildDivisionRows(intValue, toBase);
+    const div = buildDivisionRows(intValue, toBase, locale);
     sections.push({
       id: "repeated-division",
       title: fa
@@ -538,6 +569,7 @@ export function buildConversionExplanation(
         10,
         toBase,
         maxFractionDigits,
+        locale,
       );
       sections.push({
         id: "repeated-multiplication",
@@ -579,6 +611,7 @@ export function buildConversionExplanation(
     integerPart,
     fractionPart,
     fromBase,
+    locale,
   );
   sections.push({
     id: "step-1-to-decimal",
@@ -597,7 +630,7 @@ export function buildConversionExplanation(
       : undefined,
   });
 
-  const div = buildDivisionRows(intValue, toBase);
+  const div = buildDivisionRows(intValue, toBase, locale);
   sections.push({
     id: "step-2-from-decimal-int",
     title: fa
@@ -621,6 +654,7 @@ export function buildConversionExplanation(
       fromBase,
       toBase,
       maxFractionDigits,
+      locale,
     );
     sections.push({
       id: "step-3-fraction",

@@ -66,23 +66,26 @@ export function ConversionSteps({
 
                 {section.rows && section.rows.length > 0 ? (
                   <div
-                    dir="ltr"
+                    dir={locale === "fa" ? "rtl" : "ltr"}
                     className="overflow-x-auto rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)]"
                   >
-                    <table className="w-full border-collapse text-left font-mono text-xs">
+                    <table className="w-full border-collapse text-start font-mono text-xs">
                       <tbody>
                         {section.rows.map((row, idx) => (
                           <tr
                             key={`${section.id}-${idx}`}
                             className="border-b border-[var(--border-default)] last:border-b-0"
                           >
-                            <td className="whitespace-nowrap px-3 py-2 text-[var(--text-muted)]">
+                            <td className="whitespace-nowrap px-3 py-2 text-start text-[var(--text-muted)]">
                               {formatDisplayDigits(row.label, locale)}
                             </td>
-                            <td className="px-3 py-2 text-[var(--text-primary)]">
+                            <td
+                              dir="ltr"
+                              className="px-3 py-2 text-left text-[var(--text-primary)]"
+                            >
                               {formatDisplayDigits(row.expression, locale)}
                             </td>
-                            <td className="whitespace-nowrap px-3 py-2 text-right font-medium text-[var(--text-primary)]">
+                            <td className="whitespace-nowrap px-3 py-2 text-end font-medium text-[var(--text-primary)]">
                               {formatDisplayDigits(row.result, locale)}
                             </td>
                           </tr>

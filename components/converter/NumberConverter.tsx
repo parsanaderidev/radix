@@ -1,10 +1,20 @@
 "use client";
 
 import { useId, useMemo, useRef, useState } from "react";
-import { ArrowLeftRight, ArrowRight, ArrowUpDown, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowLeftRight,
+  ArrowRight,
+  ArrowUpDown,
+  X,
+} from "lucide-react";
 import { EXAMPLE_CONVERSIONS } from "@/lib/config";
 import { convertBase, getBaseName } from "@/lib/conversion";
-import { formatDisplayDigits, getLocalizedBaseName } from "@/lib/i18n";
+import {
+  formatDisplayDigits,
+  getLocalizedBaseName,
+  normalizeUnicodeDigits,
+} from "@/lib/i18n";
 import { useLanguage } from "@/components/LanguageProvider";
 import { BaseSelector } from "@/components/converter/BaseSelector";
 import { ConversionSteps } from "@/components/converter/ConversionSteps";
@@ -89,7 +99,7 @@ export function NumberConverter() {
                 id={inputId}
                 dir="ltr"
                 rows={3}
-                value={input}
+                value={formatDisplayDigits(input, locale)}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={t.inputPlaceholder(fromBase)}
                 spellCheck={false}
@@ -202,14 +212,15 @@ export function NumberConverter() {
         </span>
         {EXAMPLE_CONVERSIONS.map((ex) => {
           const isActive =
-            input.trim().toUpperCase() === ex.value.toUpperCase() &&
+            normalizeUnicodeDigits(input.trim()).toUpperCase() ===
+              ex.value.toUpperCase() &&
             fromBase === ex.fromBase &&
             toBase === ex.toBase;
           return (
             <button
               key={`${ex.value}-${ex.fromBase}-${ex.toBase}`}
               type="button"
-              dir="ltr"
+              dir={locale === "fa" ? "rtl" : "ltr"}
               aria-pressed={isActive}
               onClick={() => handleExample(ex.value, ex.fromBase, ex.toBase)}
               className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
@@ -221,11 +232,19 @@ export function NumberConverter() {
               <span>{formatDisplayDigits(ex.value, locale)}</span>
               <span className="inline-flex items-center gap-0.5 opacity-80">
                 <span>({formatDisplayDigits(String(ex.fromBase), locale)}</span>
-                <ArrowRight
-                  aria-hidden="true"
-                  strokeWidth={1.75}
-                  className="h-3 w-3"
-                />
+                {locale === "fa" ? (
+                  <ArrowLeft
+                    aria-hidden="true"
+                    strokeWidth={1.75}
+                    className="h-3 w-3"
+                  />
+                ) : (
+                  <ArrowRight
+                    aria-hidden="true"
+                    strokeWidth={1.75}
+                    className="h-3 w-3"
+                  />
+                )}
                 <span>{formatDisplayDigits(String(ex.toBase), locale)})</span>
               </span>
             </button>
