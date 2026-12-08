@@ -3,7 +3,10 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { ALL_BASES, POPULAR_BASES, getBaseInfo } from "@/lib/conversion";
-import { getLocalizedBaseName } from "@/lib/i18n";
+import {
+  getLocalizedBaseName,
+  getLocalizedBaseShortLabel,
+} from "@/lib/i18n";
 import { useLanguage } from "@/components/LanguageProvider";
 
 interface BaseSelectorProps {
@@ -38,6 +41,11 @@ export function BaseSelector({
 
   const current = getBaseInfo(value);
   const currentName = getLocalizedBaseName(current.base, current.name, locale);
+  const currentBadge = getLocalizedBaseShortLabel(
+    current.base,
+    current.shortLabel,
+    locale,
+  );
 
   const popularBases = useMemo(
     () => ALL_BASES.filter((b) => popularSet.has(b.base)),
@@ -140,6 +148,11 @@ export function BaseSelector({
   const renderOption = (opt: FlatOption, index: number) => {
     const info = getBaseInfo(opt.base);
     const name = getLocalizedBaseName(info.base, info.name, locale);
+    const badge = getLocalizedBaseShortLabel(
+      info.base,
+      info.shortLabel,
+      locale,
+    );
     const isSelected = info.base === value;
     const isActive = index === activeIndex;
 
@@ -162,10 +175,10 @@ export function BaseSelector({
 
         <span className="flex shrink-0 items-center gap-1.5">
           <span
-            dir="ltr"
+            dir={locale === "fa" ? "rtl" : "ltr"}
             className="rounded border border-[var(--border-default)] bg-[var(--bg-page)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-muted)]"
           >
-            {info.shortLabel}
+            {badge}
           </span>
           <Check
             aria-hidden="true"
@@ -202,10 +215,10 @@ export function BaseSelector({
           className="inline-flex h-8 items-center gap-2 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--bg-hover)] focus-visible:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)]"
         >
           <span
-            dir="ltr"
+            dir={locale === "fa" ? "rtl" : "ltr"}
             className="rounded border border-[var(--border-default)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[var(--text-secondary)]"
           >
-            {current.shortLabel}
+            {currentBadge}
           </span>
           <span className="max-w-[10.5rem] truncate">
             {t.baseDisplay(current.base, currentName)}

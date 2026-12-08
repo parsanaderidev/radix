@@ -43,13 +43,12 @@ export function Header() {
         </a>
 
         <div className="flex items-center gap-2">
-          <LanguageToggle />
           <a
             href={SITE_CONFIG.githubUrl}
             target="_blank"
             rel="noreferrer noopener"
-            aria-label="View Radix on GitHub"
-            title="GitHub repository"
+            aria-label={t.githubAriaLabel}
+            title={t.githubLabel}
             className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             <svg
@@ -64,6 +63,7 @@ export function Header() {
             <span className="hidden sm:inline">{t.githubLabel}</span>
           </a>
           <ThemeToggle />
+          <LanguageToggle />
         </div>
       </div>
     </header>

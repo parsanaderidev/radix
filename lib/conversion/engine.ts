@@ -7,7 +7,12 @@ import {
   isValidBase,
 } from "@/lib/conversion/bases";
 import { buildConversionExplanation } from "@/lib/conversion/steps";
-import { getLocalizedBaseName, type Locale } from "@/lib/i18n";
+import {
+  getLocalizedBaseName,
+  normalizeUnicodeDigits,
+  toPersianDigits,
+  type Locale,
+} from "@/lib/i18n";
 import type {
   ConversionOptions,
   ConversionResult,
@@ -74,12 +79,12 @@ export function validateNumber(
       isEmpty: false,
       error:
         locale === "fa"
-          ? `مبنای نامعتبر: ${base}. باید عددی صحیح بین ${MIN_BASE} و ${MAX_BASE} باشد.`
+          ? `مبنای نامعتبر: ${toPersianDigits(base)}. باید عددی صحیح بین ${toPersianDigits(MIN_BASE)} و ${toPersianDigits(MAX_BASE)} باشد.`
           : `Invalid base: ${base}. Expected an integer between ${MIN_BASE} and ${MAX_BASE}.`,
     };
   }
 
-  const trimmed = value.trim();
+  const trimmed = normalizeUnicodeDigits(value.trim());
   if (trimmed.length === 0) {
     return {
       isValid: false,
@@ -142,7 +147,7 @@ export function validateNumber(
       const digitValue = DIGITS.indexOf(ch);
       if (digitValue === -1 || digitValue >= base) {
         return locale === "fa"
-          ? `کاراکتر نامعتبر «${ch}» برای ${baseName} (مبنای ${base}). ارقام مجاز: ${formatAllowedDigits(base)}.`
+          ? `کاراکتر نامعتبر «${ch}» برای ${baseName} (مبنای ${toPersianDigits(base)}). ارقام مجاز: ${toPersianDigits(formatAllowedDigits(base))}.`
           : `Invalid character "${ch}" for ${baseName} (Base ${base}). Allowed digits: ${formatAllowedDigits(base)}.`;
       }
     }

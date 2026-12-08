@@ -25,7 +25,7 @@ export function Footer() {
               alt={t.authorName}
               width={20}
               height={20}
-              className="h-5 w-5 rounded-full object-cover ring-1 ring-[var(--border-default)]"
+              className="h-5 w-5 rounded-full object-cover object-top ring-1 ring-[var(--border-default)]"
             />
             <span>
               <span className="text-[var(--text-muted)]">{t.createdBy} </span>

@@ -4,7 +4,7 @@ import { useId, useMemo, useRef, useState } from "react";
 import { ArrowLeftRight, ArrowRight, ArrowUpDown, X } from "lucide-react";
 import { EXAMPLE_CONVERSIONS } from "@/lib/config";
 import { convertBase, getBaseName } from "@/lib/conversion";
-import { getLocalizedBaseName } from "@/lib/i18n";
+import { formatDisplayDigits, getLocalizedBaseName } from "@/lib/i18n";
 import { useLanguage } from "@/components/LanguageProvider";
 import { BaseSelector } from "@/components/converter/BaseSelector";
 import { ConversionSteps } from "@/components/converter/ConversionSteps";
@@ -97,7 +97,7 @@ export function NumberConverter() {
                 autoCorrect="off"
                 aria-invalid={showError}
                 aria-describedby={showError ? errorId : undefined}
-                className={`w-full flex-1 resize-none rounded-md border bg-[var(--bg-surface)] px-3 py-2.5 pr-8 text-left font-mono text-base leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 ${
+                className={`min-h-[5.5rem] w-full flex-1 resize-none rounded-md border bg-[var(--bg-surface)] px-3 py-2.5 pr-9 text-left font-mono text-base leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 ${
                   showError
                     ? "border-[var(--danger)] focus-visible:outline-[var(--danger)]"
                     : "border-[var(--border-default)] hover:border-[var(--border-hover)] focus-visible:border-[var(--accent)] focus-visible:outline-[var(--accent)]"
@@ -116,7 +116,7 @@ export function NumberConverter() {
               ) : null}
             </div>
 
-            <div className="flex min-h-5 items-center justify-between gap-2 text-xs">
+            <div className="flex min-h-7 items-center justify-between gap-2 text-xs">
               {showError ? (
                 <p id={errorId} role="alert" className="text-[var(--danger)]">
                   {result.error}
@@ -166,18 +166,18 @@ export function NumberConverter() {
               dir="ltr"
               aria-live="polite"
               aria-label={t.baseWithNumber(toBase, toName)}
-              className="flex min-h-[5.25rem] flex-1 items-start rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2.5 text-left font-mono text-base leading-relaxed"
+              className="flex min-h-[5.5rem] flex-1 items-start rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2.5 text-left font-mono text-base leading-relaxed"
             >
               {result.ok ? (
                 <span className="break-all select-all text-[var(--text-primary)]">
-                  {result.output}
+                  {formatDisplayDigits(result.output, locale)}
                 </span>
               ) : (
                 <span className="select-none text-[var(--text-muted)]">—</span>
               )}
             </div>
 
-            <div className="flex min-h-5 items-center justify-between gap-2 text-xs">
+            <div className="flex min-h-7 items-center justify-between gap-2 text-xs">
               <span className="text-[var(--text-muted)]">
                 {result.ok && result.isTruncated
                   ? t.truncatedNote(result.maxFractionDigits)
@@ -218,15 +218,15 @@ export function NumberConverter() {
                   : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
               }`}
             >
-              <span>{ex.value}</span>
+              <span>{formatDisplayDigits(ex.value, locale)}</span>
               <span className="inline-flex items-center gap-0.5 opacity-80">
-                <span>({ex.fromBase}</span>
+                <span>({formatDisplayDigits(String(ex.fromBase), locale)}</span>
                 <ArrowRight
                   aria-hidden="true"
                   strokeWidth={1.75}
                   className="h-3 w-3"
                 />
-                <span>{ex.toBase})</span>
+                <span>{formatDisplayDigits(String(ex.toBase), locale)})</span>
               </span>
             </button>
           );

@@ -2,7 +2,11 @@ import {
   DIGITS,
   getBaseName,
 } from "@/lib/conversion/bases";
-import { getLocalizedBaseName, type Locale } from "@/lib/i18n";
+import {
+  getLocalizedBaseName,
+  toPersianDigits,
+  type Locale,
+} from "@/lib/i18n";
 import type {
   ConversionExplanation,
   StepRow,
@@ -320,6 +324,7 @@ export function buildConversionExplanation(
   } = params;
 
   const fa = locale === "fa";
+  const d = (val: string | number) => (fa ? toPersianDigits(val) : String(val));
   const fromName = getLocalizedBaseName(fromBase, getBaseName(fromBase), locale);
   const toName = getLocalizedBaseName(toBase, getBaseName(toBase), locale);
   const sections: StepSection[] = [];
@@ -328,14 +333,14 @@ export function buildConversionExplanation(
     return {
       strategy: fa ? "تبدیل یکسان" : "Identity",
       summary: fa
-        ? `مبنای مبدأ و مقصد هر دو ${fromName} (مبنای ${fromBase}) هستند، بنابراین مقدار نرمال‌شده برابر با ${output} باقی می‌ماند.`
+        ? `مبنای مبدأ و مقصد هر دو ${fromName} (مبنای ${d(fromBase)}) هستند، بنابراین مقدار نرمال‌شده برابر با ${d(output)} باقی می‌ماند.`
         : `Source and destination are both ${fromName} (Base ${fromBase}), so the normalized value remains ${output}.`,
       sections: [
         {
           id: "same-base",
           title: fa ? "مبنای مبدأ و مقصد یکسان" : "Same source and destination base",
           description: fa
-            ? `نیازی به تغییر مبنا نیست. صفرهای ابتدای بخش صحیح و صفرهای انتهای بخش اعشاری حذف می‌شوند تا ${output} به دست آید.`
+            ? `نیازی به تغییر مبنا نیست. صفرهای ابتدای بخش صحیح و صفرهای انتهای بخش اعشاری حذف می‌شوند تا ${d(output)} به دست آید.`
             : `No radix change is needed. Leading zeros in the integer part and trailing zeros in the fractional part are normalized to give ${output}.`,
           kind: "summary",
         },
@@ -347,14 +352,14 @@ export function buildConversionExplanation(
     return {
       strategy: fa ? "صفر" : "Zero",
       summary: fa
-        ? "صفر در تمام دستگاه‌های عددی موضعی نمایش یکسانی (0) دارد."
+        ? "صفر در تمام دستگاه‌های عددی موضعی نمایش یکسانی (۰) دارد."
         : "Zero has the same representation (0) in every positional numeral system.",
       sections: [
         {
           id: "zero",
           title: fa ? "مقدار صفر" : "Zero value",
           description: fa
-            ? `مقدار 0 در ${fromName} (مبنای ${fromBase}) برابر با 0 در ${toName} (مبنای ${toBase}) است.`
+            ? `مقدار ۰ در ${fromName} (مبنای ${d(fromBase)}) برابر با ۰ در ${toName} (مبنای ${d(toBase)}) است.`
             : `0 in ${fromName} (Base ${fromBase}) equals 0 in ${toName} (Base ${toBase}).`,
           kind: "summary",
         },
@@ -364,7 +369,7 @@ export function buildConversionExplanation(
 
   const truncationNote = isTruncated
     ? fa
-      ? `بخش اعشاری خروجی در ${maxFractionDigits} رقم کوتاه شده است، زیرا مقدار آن متناوب است یا در این دقت پایان نمی‌یابد.`
+      ? `بخش اعشاری خروجی در ${d(maxFractionDigits)} رقم کوتاه شده است، زیرا مقدار آن متناوب است یا در این دقت پایان نمی‌یابد.`
       : `Output fractional part was truncated at ${maxFractionDigits} digits because it repeats or does not terminate within that precision.`
     : undefined;
 
@@ -381,12 +386,12 @@ export function buildConversionExplanation(
           ...sec,
           title:
             sec.id === "binary-grouping-int"
-              ? `دسته‌بندی بیت‌های صحیح در گروه‌های ${groupSize} بیتی`
-              : `دسته‌بندی بیت‌های اعشاری در گروه‌های ${groupSize} بیتی`,
+              ? `دسته‌بندی بیت‌های صحیح در گروه‌های ${d(groupSize)} بیتی`
+              : `دسته‌بندی بیت‌های اعشاری در گروه‌های ${d(groupSize)} بیتی`,
           description:
             sec.id === "binary-grouping-int"
-              ? `بیت‌های بخش صحیح را از راست به چپ در دسته‌های ${groupSize} بیتی جدا کنید (در صورت نیاز با 0 در سمت چپ کامل کنید) و هر دسته را به رقم متناظر در ${toName} تبدیل کنید.`
-              : `بیت‌های بخش اعشاری را از چپ به راست در دسته‌های ${groupSize} بیتی جدا کنید (در صورت نیاز با 0 در سمت راست کامل کنید).`,
+              ? `بیت‌های بخش صحیح را از راست به چپ در دسته‌های ${d(groupSize)} بیتی جدا کنید (در صورت نیاز با ۰ در سمت چپ کامل کنید) و هر دسته را به رقم متناظر در ${toName} تبدیل کنید.`
+              : `بیت‌های بخش اعشاری را از چپ به راست در دسته‌های ${d(groupSize)} بیتی جدا کنید (در صورت نیاز با ۰ در سمت راست کامل کنید).`,
         }))
       : groupSections;
     return {
@@ -394,7 +399,7 @@ export function buildConversionExplanation(
         ? `دسته‌بندی بیتی دودویی به ${toName}`
         : `Binary to ${toName} bit grouping`,
       summary: fa
-        ? `ارقام دودویی را در دسته‌های ${groupSize} بیتی قرار دهید و هر دسته را مستقیماً به ${toName} نگاشت کنید.`
+        ? `ارقام دودویی را در دسته‌های ${d(groupSize)} بیتی قرار دهید و هر دسته را مستقیماً به ${toName} نگاشت کنید.`
         : `Group binary digits into ${groupSize}-bit blocks and map each block directly to ${toName}.`,
       sections: [
         ...localizedSections,
@@ -404,7 +409,7 @@ export function buildConversionExplanation(
                 id: "final-sign",
                 title: fa ? "ساخت مقدار نهایی" : "Assemble final value",
                 description: fa
-                  ? `${isNegative ? "علامت منفی (-) را اعمال کنید تا " : "ارقام تبدیل‌شده را ترکیب کنید تا "}${output} به دست آید.`
+                  ? `${isNegative ? "علامت منفی (-) را اعمال کنید تا " : "ارقام تبدیل‌شده را ترکیب کنید تا "}${d(output)} به دست آید.`
                   : `${isNegative ? "Re-apply the negative sign (-) to get " : "Combine the mapped digits to get "}${output}.`,
                 kind: "summary" as const,
                 note: truncationNote,
@@ -425,8 +430,8 @@ export function buildConversionExplanation(
     const localizedSections = fa
       ? expSections.map((sec) => ({
           ...sec,
-          title: `بسط هر رقم ${fromName} به ${groupSize} بیت`,
-          description: `چون ${fromBase} = 2^${groupSize} است، هر رقم ${fromName} دقیقاً معادل ${groupSize} رقم دودویی است. صفرهای اضافی ابتدای بخش صحیح در نتیجه نهایی حذف می‌شوند.`,
+          title: `بسط هر رقم ${fromName} به ${d(groupSize)} بیت`,
+          description: `چون ${d(fromBase)} = ${d(2)}^${d(groupSize)} است، هر رقم ${fromName} دقیقاً معادل ${d(groupSize)} رقم دودویی است. صفرهای اضافی ابتدای بخش صحیح در نتیجه نهایی حذف می‌شوند.`,
         }))
       : expSections;
     return {
@@ -434,7 +439,7 @@ export function buildConversionExplanation(
         ? `بسط ارقام ${fromName} به دودویی`
         : `${fromName} to Binary digit expansion`,
       summary: fa
-        ? `هر رقم ${fromName} را با معادل ${groupSize} بیتی دودویی آن جایگزین کنید.`
+        ? `هر رقم ${fromName} را با معادل ${d(groupSize)} بیتی دودویی آن جایگزین کنید.`
         : `Replace each ${fromName} digit with its ${groupSize}-bit binary equivalent.`,
       sections: [
         ...localizedSections,
@@ -444,7 +449,7 @@ export function buildConversionExplanation(
                 id: "final-sign",
                 title: fa ? "ساخت مقدار نهایی" : "Assemble final value",
                 description: fa
-                  ? `${isNegative ? "علامت منفی (-) را اعمال کنید تا " : "بیت‌های دودویی را ترکیب کنید تا "}${output} به دست آید.`
+                  ? `${isNegative ? "علامت منفی (-) را اعمال کنید تا " : "بیت‌های دودویی را ترکیب کنید تا "}${d(output)} به دست آید.`
                   : `${isNegative ? "Re-apply the negative sign (-) to get " : "Combine the binary bits to get "}${output}.`,
                 kind: "summary" as const,
                 note: truncationNote,
@@ -465,10 +470,10 @@ export function buildConversionExplanation(
     sections.push({
       id: "positional-to-decimal",
       title: fa
-        ? `بسط موضعی در مبنای ${fromBase}`
+        ? `بسط موضعی در مبنای ${d(fromBase)}`
         : `Positional expansion in Base ${fromBase}`,
       description: fa
-        ? `هر رقم را در ${fromBase} به توان جایگاه آن ضرب کنید (از توان 0 پیش از ممیز و -1، -2 و... پس از ممیز) و سپس حاصل‌جمع را محاسبه کنید.`
+        ? `هر رقم را در ${d(fromBase)} به توان جایگاه آن ضرب کنید (از توان ۰ پیش از ممیز و -۱، -۲ و... پس از ممیز) و سپس حاصل‌جمع را محاسبه کنید.`
         : `Multiply each digit by ${fromBase} raised to its position power (starting at 0 before the radix point, and -1, -2, ... after), then sum the terms.`,
       kind: "positional",
       rows: pos.rows,
@@ -476,7 +481,7 @@ export function buildConversionExplanation(
         [
           pos.truncated
             ? fa
-              ? `نمایش ${MAX_DISPLAY_STEPS} رقم اول.`
+              ? `نمایش ${d(MAX_DISPLAY_STEPS)} رقم اول.`
               : `Showing first ${MAX_DISPLAY_STEPS} digits.`
             : null,
           truncationNote,
@@ -490,7 +495,7 @@ export function buildConversionExplanation(
         id: "sign-note",
         title: fa ? "اعمال علامت" : "Apply sign",
         description: fa
-          ? `علامت منفی را به مقدار به‌دست‌آمده اعمال کنید تا ${output} حاصل شود.`
+          ? `علامت منفی را به مقدار به‌دست‌آمده اعمال کنید تا ${d(output)} حاصل شود.`
           : `Apply the negative sign to the magnitude to obtain ${output}.`,
         kind: "summary",
       });
@@ -498,10 +503,10 @@ export function buildConversionExplanation(
 
     return {
       strategy: fa
-        ? `بسط موضعی (مبنای ${fromBase} ← مبنای ۱۰)`
+        ? `بسط موضعی (مبنای ${d(fromBase)} ← مبنای ۱۰)`
         : `Positional expansion (Base ${fromBase} → Base 10)`,
       summary: fa
-        ? `هر رقم از ${normalizedInput.replace(/^-/, "")} را در توان‌های ${fromBase} ضرب کرده و جمع بزنید.`
+        ? `هر رقم از ${d(normalizedInput.replace(/^-/, ""))} را در توان‌های ${d(fromBase)} ضرب کرده و جمع بزنید.`
         : `Sum each digit of ${normalizedInput.replace(/^-/, "")} multiplied by powers of ${fromBase}.`,
       sections,
     };
@@ -513,16 +518,16 @@ export function buildConversionExplanation(
     sections.push({
       id: "repeated-division",
       title: fa
-        ? `تقسیم متوالی بر ${toBase} (بخش صحیح)`
+        ? `تقسیم متوالی بر ${d(toBase)} (بخش صحیح)`
         : `Repeated division by ${toBase} (integer part)`,
       description: fa
-        ? `عدد صحیح ${intValue.toString()} را پیوسته بر ${toBase} تقسیم کنید تا خارج‌قسمت به 0 برسد. خواندن باقیمانده‌ها به ترتیب معکوس (از پایین به بالا) ارقام را از پرارزش‌ترین به کم‌ارزش‌ترین می‌دهد: ${outInt}.`
+        ? `عدد صحیح ${d(intValue.toString())} را پیوسته بر ${d(toBase)} تقسیم کنید تا خارج‌قسمت به ۰ برسد. خواندن باقیمانده‌ها به ترتیب معکوس (از پایین به بالا) ارقام را از پرارزش‌ترین به کم‌ارزش‌ترین می‌دهد: ${d(outInt)}.`
         : `Divide the integer ${intValue.toString()} repeatedly by ${toBase} until the quotient reaches 0. Reading the remainders in reverse order (bottom to top) gives the digits from most significant to least significant: ${outInt}.`,
       kind: "division",
       rows: div.rows,
       note: div.truncated
         ? fa
-          ? `نمایش ${MAX_DISPLAY_STEPS} مرحله اول تقسیم.`
+          ? `نمایش ${d(MAX_DISPLAY_STEPS)} مرحله اول تقسیم.`
           : `Showing first ${MAX_DISPLAY_STEPS} division steps.`
         : undefined,
     });
@@ -537,10 +542,10 @@ export function buildConversionExplanation(
       sections.push({
         id: "repeated-multiplication",
         title: fa
-          ? `ضرب متوالی در ${toBase} (بخش اعشاری)`
+          ? `ضرب متوالی در ${d(toBase)} (بخش اعشاری)`
           : `Repeated multiplication by ${toBase} (fractional part)`,
         description: fa
-          ? `بخش اعشاری را پیوسته در ${toBase} ضرب کنید. بخش صحیح هر حاصل‌ضرب به ترتیب رقم بعدی اعشار را می‌سازد${outFrac ? `: .${outFrac}` : ""}.`
+          ? `بخش اعشاری را پیوسته در ${d(toBase)} ضرب کنید. بخش صحیح هر حاصل‌ضرب به ترتیب رقم بعدی اعشار را می‌سازد${outFrac ? `: .${d(outFrac)}` : ""}.`
           : `Multiply the fractional part repeatedly by ${toBase}. The integer part of each product forms the next fractional digit in order${outFrac ? `: .${outFrac}` : ""}.`,
         kind: "multiplication",
         rows: mul.rows,
@@ -548,7 +553,7 @@ export function buildConversionExplanation(
           [
             mul.truncated
               ? fa
-                ? `نمایش ${MAX_DISPLAY_STEPS} مرحله اول ضرب.`
+                ? `نمایش ${d(MAX_DISPLAY_STEPS)} مرحله اول ضرب.`
                 : `Showing first ${MAX_DISPLAY_STEPS} multiplication steps.`
               : null,
             truncationNote,
@@ -560,10 +565,10 @@ export function buildConversionExplanation(
 
     return {
       strategy: fa
-        ? `تقسیم${fractionPart.length > 0 ? " و ضرب" : ""} متوالی (مبنای ۱۰ ← مبنای ${toBase})`
+        ? `تقسیم${fractionPart.length > 0 ? " و ضرب" : ""} متوالی (مبنای ۱۰ ← مبنای ${d(toBase)})`
         : `Repeated division${fractionPart.length > 0 ? " & multiplication" : ""} (Base 10 → Base ${toBase})`,
       summary: fa
-        ? `تبدیل ${intValue.toString()} به ${toName} با تقسیم متوالی بر ${toBase} و خواندن معکوس باقیمانده‌ها.`
+        ? `تبدیل ${d(intValue.toString())} به ${toName} با تقسیم متوالی بر ${d(toBase)} و خواندن معکوس باقیمانده‌ها.`
         : `Convert ${intValue.toString()} to ${toName} by repeated division by ${toBase} and reading remainders in reverse order.`,
       sections,
     };
@@ -578,16 +583,16 @@ export function buildConversionExplanation(
   sections.push({
     id: "step-1-to-decimal",
     title: fa
-      ? `گام ۱: تبدیل مبنای ${fromBase} به ده‌دهی`
+      ? `گام ۱: تبدیل مبنای ${d(fromBase)} به ده‌دهی`
       : `Step 1: Convert Base ${fromBase} to Decimal`,
     description: fa
-      ? `ارزش موضعی را در مبنای ${fromBase} محاسبه کنید. بخش صحیح ${integerPart} در ده‌دهی برابر با ${intValue.toString()} است.`
+      ? `ارزش موضعی را در مبنای ${d(fromBase)} محاسبه کنید. بخش صحیح ${d(integerPart)} در ده‌دهی برابر با ${d(intValue.toString())} است.`
       : `Evaluate the positional value in Base ${fromBase}. The integer part ${integerPart} equals ${intValue.toString()} in Decimal.`,
     kind: "positional",
     rows: pos.rows,
     note: pos.truncated
       ? fa
-        ? `نمایش ${MAX_DISPLAY_STEPS} رقم اول.`
+        ? `نمایش ${d(MAX_DISPLAY_STEPS)} رقم اول.`
         : `Showing first ${MAX_DISPLAY_STEPS} digits.`
       : undefined,
   });
@@ -596,16 +601,16 @@ export function buildConversionExplanation(
   sections.push({
     id: "step-2-from-decimal-int",
     title: fa
-      ? `گام ۲: تبدیل عدد ده‌دهی به مبنای ${toBase}`
+      ? `گام ۲: تبدیل عدد ده‌دهی به مبنای ${d(toBase)}`
       : `Step 2: Convert Decimal integer to Base ${toBase}`,
     description: fa
-      ? `عدد ${intValue.toString()} را پیوسته بر ${toBase} تقسیم کنید و باقیمانده‌ها را به ترتیب معکوس بخوانید تا ${outInt} به دست آید.`
+      ? `عدد ${d(intValue.toString())} را پیوسته بر ${d(toBase)} تقسیم کنید و باقیمانده‌ها را به ترتیب معکوس بخوانید تا ${d(outInt)} به دست آید.`
       : `Repeatedly divide ${intValue.toString()} by ${toBase} and read the remainders in reverse order to get ${outInt}.`,
     kind: "division",
     rows: div.rows,
     note: div.truncated
       ? fa
-        ? `نمایش ${MAX_DISPLAY_STEPS} مرحله اول تقسیم.`
+        ? `نمایش ${d(MAX_DISPLAY_STEPS)} مرحله اول تقسیم.`
         : `Showing first ${MAX_DISPLAY_STEPS} division steps.`
       : undefined,
   });
@@ -620,10 +625,10 @@ export function buildConversionExplanation(
     sections.push({
       id: "step-3-fraction",
       title: fa
-        ? `گام ۳: تبدیل بخش اعشاری به مبنای ${toBase}`
+        ? `گام ۳: تبدیل بخش اعشاری به مبنای ${d(toBase)}`
         : `Step 3: Convert fractional part to Base ${toBase}`,
       description: fa
-        ? `مقدار کسری دقیق (${fractionPart} در مبنای ${fromBase}) را پیوسته در ${toBase} ضرب کنید تا ارقام اعشاری به دست آیند${outFrac ? `: .${outFrac}` : ""}.`
+        ? `مقدار کسری دقیق (${d(fractionPart)} در مبنای ${d(fromBase)}) را پیوسته در ${d(toBase)} ضرب کنید تا ارقام اعشاری به دست آیند${outFrac ? `: .${d(outFrac)}` : ""}.`
         : `Multiply the exact fractional value (${fractionPart} in Base ${fromBase}) repeatedly by ${toBase} to obtain the fractional digits${outFrac ? `: .${outFrac}` : ""}.`,
       kind: "multiplication",
       rows: mul.rows,
@@ -631,7 +636,7 @@ export function buildConversionExplanation(
         [
           mul.truncated
             ? fa
-              ? `نمایش ${MAX_DISPLAY_STEPS} مرحله اول ضرب.`
+              ? `نمایش ${d(MAX_DISPLAY_STEPS)} مرحله اول ضرب.`
               : `Showing first ${MAX_DISPLAY_STEPS} multiplication steps.`
             : null,
           truncationNote,
@@ -643,7 +648,7 @@ export function buildConversionExplanation(
 
   return {
     strategy: fa
-      ? `تبدیل دومرحله‌ای (مبنای ${fromBase} ← مبنای ۱۰ ← مبنای ${toBase})`
+      ? `تبدیل دومرحله‌ای (مبنای ${d(fromBase)} ← مبنای ۱۰ ← مبنای ${d(toBase)})`
       : `Two-step conversion (Base ${fromBase} → Base 10 → Base ${toBase})`,
     summary: fa
       ? `ابتدا از ${fromName} به ده‌دهی و سپس از ده‌دهی به ${toName} تبدیل کنید.`

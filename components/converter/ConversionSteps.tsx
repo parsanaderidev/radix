@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
+import { formatDisplayDigits } from "@/lib/i18n";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { ConversionExplanation } from "@/types/conversion";
 
@@ -17,7 +18,7 @@ export function ConversionSteps({
   explanation,
   hasValidResult,
 }: ConversionStepsProps) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
 
   return (
     <details
@@ -76,13 +77,13 @@ export function ConversionSteps({
                             className="border-b border-[var(--border-default)] last:border-b-0"
                           >
                             <td className="whitespace-nowrap px-3 py-2 text-[var(--text-muted)]">
-                              {row.label}
+                              {formatDisplayDigits(row.label, locale)}
                             </td>
                             <td className="px-3 py-2 text-[var(--text-primary)]">
-                              {row.expression}
+                              {formatDisplayDigits(row.expression, locale)}
                             </td>
                             <td className="whitespace-nowrap px-3 py-2 text-right font-medium text-[var(--text-primary)]">
-                              {row.result}
+                              {formatDisplayDigits(row.result, locale)}
                             </td>
                           </tr>
                         ))}

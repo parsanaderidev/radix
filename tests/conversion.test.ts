@@ -288,11 +288,12 @@ describe("convertBase — step-by-step explanations", () => {
     expect(errRes.ok).toBe(false);
     expect(errRes.error).toContain("کاراکتر نامعتبر");
 
-    const okRes = convertBase("73", 10, 2, {
+    const okRes = convertBase("۷۳", 10, 2, {
       includeSteps: true,
       locale: "fa",
     });
     expect(okRes.ok).toBe(true);
+    expect(okRes.output).toBe("1001001");
     expect(okRes.explanation?.strategy).toContain("تقسیم");
   });
 });

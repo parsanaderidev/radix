@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
     name: "Parsa Naderi",
     persianName: "پارسا نادری",
     url: "https://parsanaderi-dev.vercel.app",
-    avatar: "/images/parsa-naderi.png",
+    avatar: "/images/parsa-naderi.jpg",
   },
 } as const;
 

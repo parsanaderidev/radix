@@ -1,5 +1,21 @@
 export type Locale = "en" | "fa";
 
+const PERSIAN_DIGITS = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"] as const;
+
+export function toPersianDigits(value: string | number): string {
+  return String(value).replace(/\d/g, (d) => PERSIAN_DIGITS[Number(d)]);
+}
+
+export function normalizeUnicodeDigits(value: string): string {
+  return value
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+}
+
+export function formatDisplayDigits(value: string, locale: Locale): string {
+  return locale === "fa" ? toPersianDigits(value) : value;
+}
+
 export interface Dictionary {
   brandName: string;
   headline: string;
@@ -27,6 +43,8 @@ export interface Dictionary {
   createdBy: string;
   authorName: string;
   githubLabel: string;
+  githubAriaLabel: string;
+  languageButtonLabel: string;
   switchLanguageLabel: string;
   toggleThemeLight: string;
   toggleThemeDark: string;
@@ -50,7 +68,16 @@ export function getLocalizedBaseName(
   locale: Locale,
 ): string {
   if (locale === "en") return englishName;
-  return PERSIAN_BASE_NAMES[base] ?? `مبنای ${base}`;
+  return PERSIAN_BASE_NAMES[base] ?? `مبنای ${toPersianDigits(base)}`;
+}
+
+export function getLocalizedBaseShortLabel(
+  base: number,
+  englishShortLabel: string,
+  locale: Locale,
+): string {
+  if (locale === "en") return englishShortLabel;
+  return toPersianDigits(base);
 }
 
 export const DICTIONARIES: Record<Locale, Dictionary> = {
@@ -82,6 +109,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     createdBy: "Created by",
     authorName: "Parsa Naderi",
     githubLabel: "GitHub",
+    githubAriaLabel: "View Radix on GitHub",
+    languageButtonLabel: "فارسی",
     switchLanguageLabel: "Switch to Persian (فارسی)",
     toggleThemeLight: "Switch to light theme",
     toggleThemeDark: "Switch to dark theme",
@@ -99,7 +128,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     toLabel: "به مبنا",
     popularBases: "مبناهای پرکاربرد",
     allBases: "همه مبناها (۲ تا ۳۶)",
-    inputPlaceholder: (base) => `عدد در مبنای ${base} را وارد کنید...`,
+    inputPlaceholder: (base) =>
+      `عدد در مبنای ${toPersianDigits(base)} را وارد کنید...`,
     clearInput: "پاک کردن ورودی",
     readyForInput: (baseName) => `آماده برای ورودی ${baseName}`,
     validValue: (baseName) => `مقدار معتبر ${baseName}`,
@@ -110,7 +140,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     copyFailed: "خطا در کپی",
     nothingToCopy: "مقداری برای کپی نیست",
     resultPlaceholder: "نتیجه اینجا نمایش داده می‌شود",
-    truncatedNote: (digits) => `کوتاه‌شده در ${digits} رقم اعشار`,
+    truncatedNote: (digits) =>
+      `کوتاه‌شده در ${toPersianDigits(digits)} رقم اعشار`,
     examplesLabel: "مثال‌ها:",
     showSteps: "نمایش مراحل تبدیل",
     enterValidForSteps:
@@ -119,13 +150,19 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     createdBy: "ساخته شده توسط",
     authorName: "پارسا نادری",
     githubLabel: "گیت‌هاب",
-    switchLanguageLabel: "تغییر زبان به انگلیسی (English)",
+    githubAriaLabel: "مشاهده رادیکس در گیت‌هاب",
+    languageButtonLabel: "انگلیسی",
+    switchLanguageLabel: "تغییر زبان به انگلیسی",
     toggleThemeLight: "تغییر به پوسته روشن",
     toggleThemeDark: "تغییر به پوسته تیره",
     toggleTheme: "تغییر پوسته",
     baseDisplay: (base, name) =>
-      name.startsWith("مبنای ") ? name : `${name} — مبنای ${base}`,
+      name.startsWith("مبنای ")
+        ? name
+        : `${name} — مبنای ${toPersianDigits(base)}`,
     baseWithNumber: (base, name) =>
-      name.startsWith("مبنای ") ? name : `${name} (مبنای ${base})`,
+      name.startsWith("مبنای ")
+        ? name
+        : `${name} (مبنای ${toPersianDigits(base)})`,
   },
 };
