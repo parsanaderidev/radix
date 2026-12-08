@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 import type { ConversionExplanation } from "@/types/conversion";
 
 interface ConversionStepsProps {
@@ -16,6 +17,8 @@ export function ConversionSteps({
   explanation,
   hasValidResult,
 }: ConversionStepsProps) {
+  const { t } = useLanguage();
+
   return (
     <details
       open={isOpen}
@@ -26,9 +29,10 @@ export function ConversionSteps({
         <span className="flex items-center gap-2">
           <ChevronRight
             aria-hidden="true"
-            className="h-4 w-4 text-[var(--text-muted)] transition-transform duration-200 group-open:rotate-90"
+            strokeWidth={1.75}
+            className="h-4 w-4 text-[var(--text-muted)] transition-transform duration-200 rtl:rotate-180 group-open:rotate-90"
           />
-          <span>Show conversion steps</span>
+          <span>{t.showSteps}</span>
         </span>
         {hasValidResult && explanation ? (
           <span className="hidden text-xs font-normal text-[var(--text-muted)] sm:inline">
@@ -40,7 +44,7 @@ export function ConversionSteps({
       <div className="border-t border-[var(--border-default)] px-4 py-4">
         {!hasValidResult || !explanation ? (
           <p className="text-sm text-[var(--text-muted)]">
-            Enter a valid number above to see the step-by-step conversion.
+            {t.enterValidForSteps}
           </p>
         ) : (
           <div className="space-y-5">
@@ -60,7 +64,10 @@ export function ConversionSteps({
                 </div>
 
                 {section.rows && section.rows.length > 0 ? (
-                  <div className="overflow-x-auto rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)]">
+                  <div
+                    dir="ltr"
+                    className="overflow-x-auto rounded-lg border border-[var(--border-default)] bg-[var(--bg-subtle)]"
+                  >
                     <table className="w-full border-collapse text-left font-mono text-xs">
                       <tbody>
                         {section.rows.map((row, idx) => (

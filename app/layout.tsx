@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Vazirmatn } from "next/font/google";
 import { SITE_CONFIG } from "@/lib/config";
 import "./globals.css";
 
@@ -11,6 +11,11 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const vazirmatn = Vazirmatn({
+  variable: "--font-vazirmatn",
+  subsets: ["arabic", "latin"],
 });
 
 export const metadata: Metadata = {
@@ -38,11 +43,16 @@ export const metadata: Metadata = {
   },
 };
 
-const COLOR_SCHEME_INIT_SCRIPT = `
+const INIT_PREFERENCES_SCRIPT = `
 try {
   var saved = localStorage.getItem("color-scheme");
   if (saved === "light" || saved === "dark") {
     document.querySelector('meta[name="color-scheme"]').setAttribute("content", saved);
+  }
+  var lang = localStorage.getItem("radix-lang");
+  if (lang === "fa") {
+    document.documentElement.lang = "fa";
+    document.documentElement.dir = "rtl";
   }
 } catch (e) {}
 `.trim();
@@ -55,13 +65,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${vazirmatn.variable}`}
       suppressHydrationWarning
     >
       <head>
         <meta name="color-scheme" content="light dark" />
         <script
-          dangerouslySetInnerHTML={{ __html: COLOR_SCHEME_INIT_SCRIPT }}
+          dangerouslySetInnerHTML={{ __html: INIT_PREFERENCES_SCRIPT }}
         />
       </head>
       <body className="min-h-dvh flex flex-col selection:bg-[var(--accent-subtle)] selection:text-[var(--text-primary)]">

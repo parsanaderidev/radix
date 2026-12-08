@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 type Scheme = "light" | "dark";
 
@@ -63,6 +64,7 @@ function getServerSnapshot(): Scheme | null {
 }
 
 export function ThemeToggle() {
+  const { t } = useLanguage();
   const resolved = useSyncExternalStore(
     subscribe,
     getSnapshot,
@@ -91,10 +93,10 @@ export function ThemeToggle() {
 
   const nextLabel =
     resolved === "dark"
-      ? "Switch to light theme"
+      ? t.toggleThemeLight
       : resolved === "light"
-        ? "Switch to dark theme"
-        : "Toggle theme";
+        ? t.toggleThemeDark
+        : t.toggleTheme;
 
   return (
     <button
@@ -105,9 +107,9 @@ export function ThemeToggle() {
       className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
     >
       {resolved === "dark" ? (
-        <Sun className="h-4 w-4" aria-hidden="true" />
+        <Sun className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
       ) : resolved === "light" ? (
-        <Moon className="h-4 w-4" aria-hidden="true" />
+        <Moon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
       ) : (
         <span className="h-4 w-4" aria-hidden="true" />
       )}

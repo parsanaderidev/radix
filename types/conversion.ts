@@ -16,6 +16,11 @@ export interface ConversionOptions {
    * Defaults to false so live typing stays minimal unless steps are expanded.
    */
   includeSteps?: boolean;
+  /**
+   * Language for validation messages and step-by-step explanations.
+   * Defaults to "en".
+   */
+  locale?: "en" | "fa";
 }
 
 export interface ValidationResult {

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 interface CopyButtonProps {
   text: string;
@@ -26,6 +27,7 @@ function legacyCopy(text: string): boolean {
 }
 
 export function CopyButton({ text, disabled = false }: CopyButtonProps) {
+  const { t } = useLanguage();
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const [announcement, setAnnouncement] = useState("");
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -50,7 +52,7 @@ export function CopyButton({ text, disabled = false }: CopyButtonProps) {
       ok = legacyCopy(text);
     }
 
-    const baseMessage = ok ? "Copied" : "Copy failed";
+    const baseMessage = ok ? t.copied : t.copyFailed;
     const nextMessage =
       baseMessage === lastAnnouncementRef.current
         ? `${baseMessage}\u00A0`
@@ -72,19 +74,20 @@ export function CopyButton({ text, disabled = false }: CopyButtonProps) {
         type="button"
         onClick={handleCopy}
         aria-disabled={disabled}
-        aria-label="Copy converted result"
-        title={disabled ? "Nothing to copy" : "Copy result"}
+        aria-label={t.copyResult}
+        title={disabled ? t.nothingToCopy : t.copyResult}
         className="inline-flex min-h-7 min-w-7 items-center gap-1.5 rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)] px-2 py-1 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] aria-disabled:cursor-not-allowed aria-disabled:opacity-45"
       >
         {status === "copied" ? (
           <Check
             className="h-3.5 w-3.5 text-[var(--success)]"
+            strokeWidth={2}
             aria-hidden="true"
           />
         ) : (
-          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+          <Copy className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
         )}
-        <span>{status === "copied" ? "Copied" : "Copy"}</span>
+        <span>{status === "copied" ? t.copied : t.copy}</span>
       </button>
 
       <span role="status" className="sr-only">

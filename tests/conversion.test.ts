@@ -282,4 +282,17 @@ describe("convertBase — step-by-step explanations", () => {
     expect(res.explanation?.strategy).toContain("Two-step");
     expect(res.explanation?.sections.length).toBe(2);
   });
+
+  it("supports Persian (fa) locale for validation errors and step explanations", () => {
+    const errRes = convertBase("89", 8, 10, { locale: "fa" });
+    expect(errRes.ok).toBe(false);
+    expect(errRes.error).toContain("کاراکتر نامعتبر");
+
+    const okRes = convertBase("73", 10, 2, {
+      includeSteps: true,
+      locale: "fa",
+    });
+    expect(okRes.ok).toBe(true);
+    expect(okRes.explanation?.strategy).toContain("تقسیم");
+  });
 });

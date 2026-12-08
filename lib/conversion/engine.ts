@@ -7,6 +7,7 @@ import {
   isValidBase,
 } from "@/lib/conversion/bases";
 import { buildConversionExplanation } from "@/lib/conversion/steps";
+import { getLocalizedBaseName, type Locale } from "@/lib/i18n";
 import type {
   ConversionOptions,
   ConversionResult,
@@ -62,12 +63,19 @@ function formatBigIntInBase(value: bigint, base: number): string {
 /**
  * Validates and normalizes a numeric string against a positional base (2–36).
  */
-export function validateNumber(value: string, base: number): ValidationResult {
+export function validateNumber(
+  value: string,
+  base: number,
+  locale: Locale = "en",
+): ValidationResult {
   if (!isValidBase(base)) {
     return {
       isValid: false,
       isEmpty: false,
-      error: `Invalid base: ${base}. Expected an integer between ${MIN_BASE} and ${MAX_BASE}.`,
+      error:
+        locale === "fa"
+          ? `مبنای نامعتبر: ${base}. باید عددی صحیح بین ${MIN_BASE} و ${MAX_BASE} باشد.`
+          : `Invalid base: ${base}. Expected an integer between ${MIN_BASE} and ${MAX_BASE}.`,
     };
   }
 
@@ -89,7 +97,10 @@ export function validateNumber(value: string, base: number): ValidationResult {
       return {
         isValid: false,
         isEmpty: false,
-        error: "Enter a number after the sign.",
+        error:
+          locale === "fa"
+            ? "پس از علامت، یک عدد وارد کنید."
+            : "Enter a number after the sign.",
       };
     }
   }
@@ -99,7 +110,10 @@ export function validateNumber(value: string, base: number): ValidationResult {
     return {
       isValid: false,
       isEmpty: false,
-      error: "Number can contain at most one radix point (.).",
+      error:
+        locale === "fa"
+          ? "عدد حداکثر می‌تواند یک نقطه اعشار (.) داشته باشد."
+          : "Number can contain at most one radix point (.).",
     };
   }
 
@@ -111,19 +125,25 @@ export function validateNumber(value: string, base: number): ValidationResult {
     return {
       isValid: false,
       isEmpty: false,
-      error: "Enter at least one digit after the radix point.",
+      error:
+        locale === "fa"
+          ? "حداقل یک رقم پس از نقطه اعشار وارد کنید."
+          : "Enter at least one digit after the radix point.",
     };
   }
 
   const upperInt = (rawInt === "" ? "0" : rawInt).toUpperCase();
   const upperFrac = rawFrac.toUpperCase();
 
+  const baseName = getLocalizedBaseName(base, getBaseName(base), locale);
   const validateDigits = (str: string): string | null => {
     for (let i = 0; i < str.length; i++) {
       const ch = str[i];
       const digitValue = DIGITS.indexOf(ch);
       if (digitValue === -1 || digitValue >= base) {
-        return `Invalid character "${ch}" for ${getBaseName(base)} (Base ${base}). Allowed digits: ${formatAllowedDigits(base)}.`;
+        return locale === "fa"
+          ? `کاراکتر نامعتبر «${ch}» برای ${baseName} (مبنای ${base}). ارقام مجاز: ${formatAllowedDigits(base)}.`
+          : `Invalid character "${ch}" for ${baseName} (Base ${base}). Allowed digits: ${formatAllowedDigits(base)}.`;
       }
     }
     return null;
@@ -167,6 +187,7 @@ export function convertBase(
 ): ConversionResult {
   const maxFractionDigits =
     options.maxFractionDigits ?? DEFAULT_MAX_FRACTION_DIGITS;
+  const locale = options.locale ?? "en";
 
   if (!isValidBase(fromBase)) {
     return {
@@ -213,7 +234,7 @@ export function convertBase(
     };
   }
 
-  const validation = validateNumber(value, fromBase);
+  const validation = validateNumber(value, fromBase, locale);
   if (!validation.isValid) {
     return {
       ok: false,
@@ -282,6 +303,7 @@ export function convertBase(
         isTruncated,
         maxFractionDigits,
         intValue,
+        locale,
       })
     : undefined;
 

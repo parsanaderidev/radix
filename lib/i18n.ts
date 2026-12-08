@@ -1,0 +1,122 @@
+export type Locale = "en" | "fa";
+
+export interface Dictionary {
+  headline: string;
+  subtitle: string;
+  fromLabel: string;
+  toLabel: string;
+  popularBases: string;
+  allBases: string;
+  inputPlaceholder: (base: number) => string;
+  clearInput: string;
+  readyForInput: (baseName: string) => string;
+  validValue: (baseName: string) => string;
+  swapBases: string;
+  copyResult: string;
+  copy: string;
+  copied: string;
+  copyFailed: string;
+  nothingToCopy: string;
+  resultPlaceholder: string;
+  truncatedNote: (digits: number) => string;
+  examplesLabel: string;
+  showSteps: string;
+  enterValidForSteps: string;
+  footerText: string;
+  githubLabel: string;
+  switchLanguageLabel: string;
+  toggleThemeLight: string;
+  toggleThemeDark: string;
+  toggleTheme: string;
+  baseDisplay: (base: number, name: string) => string;
+  baseWithNumber: (base: number, name: string) => string;
+}
+
+const PERSIAN_BASE_NAMES: Record<number, string> = {
+  2: "دودویی",
+  3: "سه‌سویی",
+  8: "هشت‌هشتی",
+  10: "ده‌دهی",
+  12: "دوازده‌دهی",
+  16: "شانزده‌شانزدهی",
+};
+
+export function getLocalizedBaseName(
+  base: number,
+  englishName: string,
+  locale: Locale,
+): string {
+  if (locale === "en") return englishName;
+  return PERSIAN_BASE_NAMES[base] ?? `مبنای ${base}`;
+}
+
+export const DICTIONARIES: Record<Locale, Dictionary> = {
+  en: {
+    headline: "Convert between number systems.",
+    subtitle: "A simple, fast, and precise number base converter.",
+    fromLabel: "From",
+    toLabel: "To",
+    popularBases: "Popular bases",
+    allBases: "All bases (2–36)",
+    inputPlaceholder: (base) => `Enter Base ${base} number...`,
+    clearInput: "Clear input",
+    readyForInput: (baseName) => `Ready for ${baseName} input`,
+    validValue: (baseName) => `Valid ${baseName} value`,
+    swapBases: "Swap source and destination bases",
+    copyResult: "Copy converted result",
+    copy: "Copy",
+    copied: "Copied",
+    copyFailed: "Copy failed",
+    nothingToCopy: "Nothing to copy",
+    resultPlaceholder: "Result will appear here",
+    truncatedNote: (digits) => `Truncated at ${digits} fractional digits`,
+    examplesLabel: "Examples:",
+    showSteps: "Show conversion steps",
+    enterValidForSteps:
+      "Enter a valid number above to see the step-by-step conversion.",
+    footerText: "Built with care for developers. Supports integer bases 2–36.",
+    githubLabel: "GitHub",
+    switchLanguageLabel: "Switch to Persian (فارسی)",
+    toggleThemeLight: "Switch to light theme",
+    toggleThemeDark: "Switch to dark theme",
+    toggleTheme: "Toggle theme",
+    baseDisplay: (base, name) =>
+      name.startsWith("Base ") ? name : `${name} — Base ${base}`,
+    baseWithNumber: (base, name) =>
+      name.startsWith("Base ") ? name : `${name} (Base ${base})`,
+  },
+  fa: {
+    headline: "تبدیل بین دستگاه‌های عددی.",
+    subtitle: "مبدل ساده، سریع و دقیق مبنای اعداد.",
+    fromLabel: "از مبنا",
+    toLabel: "به مبنا",
+    popularBases: "مبناهای پرکاربرد",
+    allBases: "همه مبناها (۲ تا ۳۶)",
+    inputPlaceholder: (base) => `عدد در مبنای ${base} را وارد کنید...`,
+    clearInput: "پاک کردن ورودی",
+    readyForInput: (baseName) => `آماده برای ورودی ${baseName}`,
+    validValue: (baseName) => `مقدار معتبر ${baseName}`,
+    swapBases: "جابجایی مبنای مبدأ و مقصد",
+    copyResult: "کپی نتیجه تبدیل",
+    copy: "کپی",
+    copied: "کپی شد",
+    copyFailed: "خطا در کپی",
+    nothingToCopy: "مقداری برای کپی نیست",
+    resultPlaceholder: "نتیجه اینجا نمایش داده می‌شود",
+    truncatedNote: (digits) => `کوتاه‌شده در ${digits} رقم اعشار`,
+    examplesLabel: "مثال‌ها:",
+    showSteps: "نمایش مراحل تبدیل",
+    enterValidForSteps:
+      "برای مشاهده مراحل تبدیل، یک عدد معتبر در بالا وارد کنید.",
+    footerText: "ساخته شده با دقت برای توسعه‌دهندگان. پشتیبانی از مبناهای ۲ تا ۳۶.",
+    githubLabel: "گیت‌هاب",
+    switchLanguageLabel: "تغییر زبان به انگلیسی (English)",
+    toggleThemeLight: "تغییر به پوسته روشن",
+    toggleThemeDark: "تغییر به پوسته تیره",
+    toggleTheme: "تغییر پوسته",
+    baseDisplay: (base, name) =>
+      name.startsWith("مبنای ") ? name : `${name} — مبنای ${base}`,
+    baseWithNumber: (base, name) =>
+      name.startsWith("مبنای ") ? name : `${name} (مبنای ${base})`,
+  },
+};
