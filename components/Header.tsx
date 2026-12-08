@@ -21,7 +21,7 @@ export function Header() {
             viewBox="0 0 18 18"
             fill="none"
             aria-hidden="true"
-            className="text-[var(--text-primary)] transition-transform duration-200 group-hover:scale-105"
+            className="text-[var(--text-primary)] transition-transform duration-200"
           >
             <rect
               x="2"
