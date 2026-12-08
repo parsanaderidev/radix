@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   description:
     "A simple, fast, and precise number base converter for positional bases 2 through 36.",
   githubUrl:
-    process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/your-org/radix",
+    process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/parsanaderidev/radix",
   author: {
     name: "Parsa Naderi",
     persianName: "پارسا نادری",

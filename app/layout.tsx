@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: SITE_CONFIG.title,
     description: SITE_CONFIG.description,
   },
