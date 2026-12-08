@@ -1,6 +1,7 @@
 export type Locale = "en" | "fa";
 
 export interface Dictionary {
+  brandName: string;
   headline: string;
   subtitle: string;
   fromLabel: string;
@@ -22,7 +23,9 @@ export interface Dictionary {
   examplesLabel: string;
   showSteps: string;
   enterValidForSteps: string;
-  footerText: string;
+  footerAudience: string;
+  createdBy: string;
+  authorName: string;
   githubLabel: string;
   switchLanguageLabel: string;
   toggleThemeLight: string;
@@ -52,6 +55,7 @@ export function getLocalizedBaseName(
 
 export const DICTIONARIES: Record<Locale, Dictionary> = {
   en: {
+    brandName: "Radix",
     headline: "Convert between number systems.",
     subtitle: "A simple, fast, and precise number base converter.",
     fromLabel: "From",
@@ -74,7 +78,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     showSteps: "Show conversion steps",
     enterValidForSteps:
       "Enter a valid number above to see the step-by-step conversion.",
-    footerText: "Built with care for developers. Supports integer bases 2–36.",
+    footerAudience: "Built with care for students and developers.",
+    createdBy: "Created by",
+    authorName: "Parsa Naderi",
     githubLabel: "GitHub",
     switchLanguageLabel: "Switch to Persian (فارسی)",
     toggleThemeLight: "Switch to light theme",
@@ -86,6 +92,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       name.startsWith("Base ") ? name : `${name} (Base ${base})`,
   },
   fa: {
+    brandName: "رادیکس",
     headline: "تبدیل بین دستگاه‌های عددی.",
     subtitle: "مبدل ساده، سریع و دقیق مبنای اعداد.",
     fromLabel: "از مبنا",
@@ -108,7 +115,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     showSteps: "نمایش مراحل تبدیل",
     enterValidForSteps:
       "برای مشاهده مراحل تبدیل، یک عدد معتبر در بالا وارد کنید.",
-    footerText: "ساخته شده با دقت برای توسعه‌دهندگان. پشتیبانی از مبناهای ۲ تا ۳۶.",
+    footerAudience: "ساخته شده با دقت برای دانشجویان و توسعه‌دهندگان.",
+    createdBy: "ساخته شده توسط",
+    authorName: "پارسا نادری",
     githubLabel: "گیت‌هاب",
     switchLanguageLabel: "تغییر زبان به انگلیسی (English)",
     toggleThemeLight: "تغییر به پوسته روشن",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useMemo, useRef, useState } from "react";
-import { ArrowLeftRight, ArrowUpDown, X } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, ArrowUpDown, X } from "lucide-react";
 import { EXAMPLE_CONVERSIONS } from "@/lib/config";
 import { convertBase, getBaseName } from "@/lib/conversion";
 import { getLocalizedBaseName } from "@/lib/i18n";
@@ -68,7 +68,7 @@ export function NumberConverter() {
     <div className="space-y-4">
       <section
         aria-label={t.headline}
-        className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 sm:p-5"
+        className="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-5"
       >
         <div className="grid grid-cols-1 items-stretch gap-3 md:grid-cols-[1fr_auto_1fr] md:gap-4">
           {/* Source section */}
@@ -207,17 +207,27 @@ export function NumberConverter() {
             toBase === ex.toBase;
           return (
             <button
-              key={ex.label}
+              key={`${ex.value}-${ex.fromBase}-${ex.toBase}`}
               type="button"
               dir="ltr"
+              aria-pressed={isActive}
               onClick={() => handleExample(ex.value, ex.fromBase, ex.toBase)}
-              className={`rounded-md border px-2 py-1 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                 isActive
-                  ? "border-[var(--border-hover)] bg-[var(--bg-hover)] text-[var(--text-primary)]"
-                  : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+                  ? "border-[var(--accent)] bg-[var(--accent-subtle)] font-medium text-[var(--accent)]"
+                  : "border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-hover)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
               }`}
             >
-              {ex.label}
+              <span>{ex.value}</span>
+              <span className="inline-flex items-center gap-0.5 opacity-80">
+                <span>({ex.fromBase}</span>
+                <ArrowRight
+                  aria-hidden="true"
+                  strokeWidth={1.75}
+                  className="h-3 w-3"
+                />
+                <span>{ex.toBase})</span>
+              </span>
             </button>
           );
         })}

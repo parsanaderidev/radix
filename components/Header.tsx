@@ -13,7 +13,7 @@ export function Header() {
       <div className="mx-auto flex h-14 w-full max-w-3xl items-center justify-between px-4 sm:px-6">
         <a
           href="#"
-          className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          className="group inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         >
           <svg
             width="18"
@@ -21,25 +21,25 @@ export function Header() {
             viewBox="0 0 18 18"
             fill="none"
             aria-hidden="true"
-            className="text-[var(--text-primary)]"
+            className="text-[var(--text-primary)] transition-transform duration-200 group-hover:scale-105"
           >
             <rect
-              x="1.5"
-              y="1.5"
-              width="15"
-              height="15"
-              rx="3"
+              x="2"
+              y="2"
+              width="14"
+              height="14"
+              rx="3.5"
               stroke="currentColor"
               strokeWidth="1.5"
             />
             <path
-              d="M5.5 12.5L12.5 5.5M6.5 6.5H6.51M11.5 11.5H11.51"
+              d="M6 12L12 6"
               stroke="currentColor"
               strokeWidth="1.5"
               strokeLinecap="round"
             />
           </svg>
-          <span>{SITE_CONFIG.name}</span>
+          <span>{t.brandName}</span>
         </a>
 
         <div className="flex items-center gap-2">

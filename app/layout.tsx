@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Vazirmatn } from "next/font/google";
+import {
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+  Vazirmatn,
+} from "next/font/google";
 import { SITE_CONFIG } from "@/lib/config";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
 });
 
@@ -65,16 +69,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${vazirmatn.variable}`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} ${vazirmatn.variable}`}
       suppressHydrationWarning
     >
       <head>
         <meta name="color-scheme" content="light dark" />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/AmirAbbasVafaee/persian-fonts-cdn@main/css/peyda.css"
+        />
         <script
           dangerouslySetInnerHTML={{ __html: INIT_PREFERENCES_SCRIPT }}
         />
       </head>
-      <body className="min-h-dvh flex flex-col selection:bg-[var(--accent-subtle)] selection:text-[var(--text-primary)]">
+      <body className="min-h-dvh flex flex-col selection:bg-[var(--accent-subtle)] selection:text-[var(--accent)]">
         {children}
       </body>
     </html>
